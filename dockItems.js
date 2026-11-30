@@ -33,7 +33,6 @@ export const addMenuTitle = (menu, title) => {
   });
   item.add_style_class_name('d2da-menu-title');
   menu.addMenuItem(item, 0);
-  menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem(), 1);
   menu._d2daTitle = item;
 };
 
