@@ -29,3 +29,7 @@
 #dash .dash-item-container {
   /*border: 2px solid magenta;*/
 }
+
+.d2da-menu-title {
+  font-weight: bold;
+}
