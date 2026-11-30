@@ -66,6 +66,7 @@ importMap = [
     [ "from '../drawing.js'", "const Drawing = Me.imports.drawing.Drawing;" ],
     [ "from './dockItems.js'", "const { DockItemDotsOverlay, DockItemBadgeOverlay, DockItemContainer, DockBackground } = Me.imports.dockItems;" ],
     [ "from './dockItemMenu.js'", "const { DockItemList } = Me.imports.dockItemMenu;" ],
+    [ "from './browserProfiles.js'", "const { addBrowserProfiles } = Me.imports.browserProfiles;" ],
     [ "import {ExtensionPreferences", "class ExtensionPreferences {}" ],
     [ "import {Extension", "class Extension {}" ],
     # [ "import { trySpawnCommandLine }", "const trySpawnCommandLine = () => {};" ],

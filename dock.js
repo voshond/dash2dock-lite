@@ -21,6 +21,7 @@ import {
   addMenuTitle,
 } from './dockItems.js';
 import { DockItemList } from './dockItemMenu.js';
+import { addBrowserProfiles } from './browserProfiles.js';
 import { AutoHide } from './autohide.js';
 import { Animator } from './animator.js';
 import { live } from './probe.js';
@@ -295,6 +296,7 @@ export let Dock = registerClass(
     popupAppMenu(appwell) {
       let res = (appwell._popupMenu ?? appwell.popupMenu).call(appwell);
       addMenuTitle(appwell._menu, appwell.app?.get_name());
+      addBrowserProfiles(appwell._menu, appwell.app);
       return res;
     }
 
