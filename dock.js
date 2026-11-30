@@ -269,6 +269,23 @@ export let Dock = registerClass(
       this._debounceBeginAnimateSeq = null;
     }
 
+    // the hidden proxy under the pointer is not the magnified icon the user sees
+    getTargetIcon(fallback) {
+      if (!this.animated) return fallback;
+      return this._nearestIcon || this._hoveredIcon || fallback;
+    }
+
+    popupTargetMenu(target) {
+      if (target?._menu) {
+        target._menu.popup();
+        return true;
+      }
+      let appwell = target?._appwell;
+      if (!appwell) return false;
+      (appwell._popupMenu ?? appwell.popupMenu).call(appwell);
+      return true;
+    }
+
     activateTargetIcon(target, button = 1) {
       if (!target) return false;
       let showAppsIcon = Compat.getDashShowAppsIcon(this.dash);
@@ -978,10 +995,7 @@ export let Dock = registerClass(
             icon.connectObject(
               'button-press-event',
               () => {
-                let target =
-                  this.animated && (this._nearestIcon || this._hoveredIcon)
-                    ? this._nearestIcon || this._hoveredIcon
-                    : null;
+                let target = this.getTargetIcon(null);
                 if (target && target !== showAppsIcon) {
                   this.activateTargetIcon(target, 1);
                   return Clutter.EVENT_STOP;
@@ -1041,14 +1055,21 @@ export let Dock = registerClass(
           c._appwell._activate = c._appwell.activate;
           c._appwell.activate = (button) => {
             try {
-              let target =
-                this.animated && (this._nearestIcon || this._hoveredIcon)
-                  ? this._nearestIcon || this._hoveredIcon
-                  : c;
-              this.activateTargetIcon(target, button);
+              this.activateTargetIcon(this.getTargetIcon(c), button);
             } catch (e) {
               console.error('d2da: appwell activate', e);
             }
+          };
+        }
+        if (c._appwell && !c._appwell._popupMenu) {
+          let appwell = c._appwell;
+          appwell._popupMenu = appwell.popupMenu;
+          appwell.popupMenu = () => {
+            let target = this.getTargetIcon(c);
+            if (target !== c && this.popupTargetMenu(target)) {
+              return false;
+            }
+            return appwell._popupMenu();
           };
         }
         let icon = c._icon;
