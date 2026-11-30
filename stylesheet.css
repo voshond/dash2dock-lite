@@ -33,3 +33,17 @@
 .d2da-menu-title {
   font-weight: bold;
 }
+
+.d2da-profile-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background-size: cover;
+}
+
+.d2da-profile-initial {
+  background-color: #5f6368;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: bold;
+}
