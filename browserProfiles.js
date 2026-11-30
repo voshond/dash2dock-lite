@@ -23,6 +23,7 @@ const BROWSER_DIRS = {
 };
 
 // Chromium's stock avatars, IDR_PROFILE_AVATAR_27 to _55, saved in <root>/Avatars
+// and bundled in avatars/ for browsers that never download them (Helium)
 const STOCK_AVATARS = [
   'avatar_origami_cat.png',
   'avatar_origami_corgi.png',
@@ -61,8 +62,8 @@ const stockAvatarFile = (avatarIcon) => {
   return STOCK_AVATARS[index - STOCK_AVATAR_START] ?? null;
 };
 
-// custom upload (Helium), Google picture, then the downloaded stock avatar
-const findAvatar = (root, id, info) => {
+// custom upload (Helium), Google picture, then the stock avatar
+const findAvatar = (root, id, info, extensionPath) => {
   const stock = stockAvatarFile(info.avatar_icon);
   return (
     [
@@ -78,6 +79,7 @@ const findAvatar = (root, id, info) => {
         info.gaia_picture_file_name || 'Google Profile Picture.png',
       ],
       stock && [root, 'Avatars', stock],
+      stock && extensionPath && [extensionPath, 'avatars', stock],
     ]
       .filter(Boolean)
       .map((parts) => GLib.build_filenamev(parts))
@@ -91,7 +93,7 @@ const toHexColor = (value) =>
     ? `#${((value >>> 0) & 0xffffff).toString(16).padStart(6, '0')}`
     : null;
 
-const readProfiles = (appId) => {
+const readProfiles = (appId, extensionPath) => {
   const dir = BROWSER_DIRS[appId];
   if (!dir) return [];
 
@@ -110,7 +112,7 @@ const readProfiles = (appId) => {
       .map((id) => ({
         id,
         name: cache[id].name || id,
-        image: findAvatar(root, id, cache[id]),
+        image: findAvatar(root, id, cache[id], extensionPath),
         fill: toHexColor(cache[id].default_avatar_fill_color),
         stroke: toHexColor(cache[id].default_avatar_stroke_color),
       }));
@@ -165,10 +167,10 @@ const createAvatar = (profile) => {
 };
 
 // one "New Window · <profile>" item per browser profile, rebuilt on each popup
-export const addBrowserProfiles = (menu, app) => {
+export const addBrowserProfiles = (menu, app, extensionPath) => {
   if (!menu || !app?.app_info) return;
 
-  const profiles = readProfiles(app.get_id());
+  const profiles = readProfiles(app.get_id(), extensionPath);
   if (!menu._d2daProfiles) {
     if (profiles.length < 2) return;
     menu._d2daProfiles = new PopupMenu.PopupMenuSection();

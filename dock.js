@@ -296,7 +296,7 @@ export let Dock = registerClass(
     popupAppMenu(appwell) {
       let res = (appwell._popupMenu ?? appwell.popupMenu).call(appwell);
       addMenuTitle(appwell._menu, appwell.app?.get_name());
-      addBrowserProfiles(appwell._menu, appwell.app);
+      addBrowserProfiles(appwell._menu, appwell.app, this.extension?.path);
       return res;
     }
 

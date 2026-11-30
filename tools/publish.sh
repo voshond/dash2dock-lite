@@ -54,6 +54,7 @@ cp "$REPO_ROOT"/*.js "$BUILD_DIR/"
 
 # Copy component subdirectories
 cp -r "$REPO_ROOT/apps" "$BUILD_DIR/"
+cp -r "$REPO_ROOT/avatars" "$BUILD_DIR/"
 cp -r "$REPO_ROOT/effects" "$BUILD_DIR/"
 cp -r "$REPO_ROOT/preferences" "$BUILD_DIR/"
 cp -r "$REPO_ROOT/themes" "$BUILD_DIR/"
