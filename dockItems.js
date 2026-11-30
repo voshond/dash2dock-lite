@@ -24,6 +24,19 @@ import {
 import { DockPosition } from './dock.js';
 import { registerClass } from './gtype.js';
 
+// bold, non-clickable app name at the top of a context menu
+export const addMenuTitle = (menu, title) => {
+  if (!menu || !title || menu._d2daTitle) return;
+  let item = new PopupMenu.PopupMenuItem(title, {
+    reactive: false,
+    can_focus: false,
+  });
+  item.add_style_class_name('d2da-menu-title');
+  menu.addMenuItem(item, 0);
+  menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem(), 1);
+  menu._d2daTitle = item;
+};
+
 class DockItemMenu extends PopupMenu.PopupMenu {
   constructor(sourceActor, side = St.Side.TOP, params = {}) {
     if (Clutter.get_default_text_direction() === Clutter.TextDirection.RTL) {
@@ -39,6 +52,7 @@ class DockItemMenu extends PopupMenu.PopupMenu {
     if (!desktopApp) return;
 
     this.desktopApp = desktopApp;
+    addMenuTitle(this, desktopApp.get_name?.());
 
     this._newWindowItem = this.addAction('Open Window', () => {
       let workspaceManager = global.workspace_manager;

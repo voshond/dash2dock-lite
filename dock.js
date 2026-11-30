@@ -14,7 +14,12 @@ import { Dash } from 'resource:///org/gnome/shell/ui/dash.js';
 import { TintEffect } from './effects/tint_effect.js';
 import { MonochromeEffect } from './effects/monochrome_effect.js';
 
-import { DockIcon, DockItemContainer, DockBackground } from './dockItems.js';
+import {
+  DockIcon,
+  DockItemContainer,
+  DockBackground,
+  addMenuTitle,
+} from './dockItems.js';
 import { DockItemList } from './dockItemMenu.js';
 import { AutoHide } from './autohide.js';
 import { Animator } from './animator.js';
@@ -282,8 +287,15 @@ export let Dock = registerClass(
       }
       let appwell = target?._appwell;
       if (!appwell) return false;
-      (appwell._popupMenu ?? appwell.popupMenu).call(appwell);
+      this.popupAppMenu(appwell);
       return true;
+    }
+
+    // GNOME creates the AppMenu lazily on first popup
+    popupAppMenu(appwell) {
+      let res = (appwell._popupMenu ?? appwell.popupMenu).call(appwell);
+      addMenuTitle(appwell._menu, appwell.app?.get_name());
+      return res;
     }
 
     activateTargetIcon(target, button = 1) {
@@ -1069,7 +1081,7 @@ export let Dock = registerClass(
             if (target !== c && this.popupTargetMenu(target)) {
               return false;
             }
-            return appwell._popupMenu();
+            return this.popupAppMenu(appwell);
           };
         }
         let icon = c._icon;
