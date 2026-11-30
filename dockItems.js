@@ -319,16 +319,14 @@ export const DockIcon = registerClass(
         },
         'button-press-event',
         (actor, evt) => {
+          let dock = container.dock;
+          let target = dock?.getTargetIcon?.(container) ?? container;
           if (evt.get_button() != 1) {
-            if (container._menu) {
-              container._menu.popup();
+            if (!dock?.popupTargetMenu?.(target)) {
+              container._menu?.popup();
             }
+            return Clutter.EVENT_STOP;
           } else {
-            let dock = container.dock;
-            let target =
-              dock?.animated && (dock._nearestIcon || dock._hoveredIcon)
-                ? dock._nearestIcon || dock._hoveredIcon
-                : container;
             if (target && target !== container) {
               if (dock?.activateTargetIcon) {
                 dock.activateTargetIcon(target, 1);
