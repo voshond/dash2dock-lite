@@ -150,7 +150,7 @@ export let AutoHide = class {
   }
 
   show() {
-    if (!this.dock._monitor || this.dock._monitor.inFullscreen) {
+    if (!this.dock._monitor || this.dock._inFullscreen()) {
       return;
     }
     this._dwell = 0;
@@ -198,7 +198,7 @@ export let AutoHide = class {
 
     // console.log("checking fullscreen...");
 
-    if (this.dock._monitor && this.dock._monitor.inFullscreen) {
+    if (this.dock._inFullscreen()) {
       return true;
     }
 

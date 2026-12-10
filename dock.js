@@ -339,15 +339,20 @@ export let Dock = registerClass(
       return Clutter.EVENT_PROPAGATE;
     }
 
+    // the overview shows over a fullscreen window, and the dock with it
+    _inFullscreen() {
+      return !!this._monitor?.inFullscreen && !Main.overview.visible;
+    }
+
     _onMotionEvent(evt) {
-      if (!this._monitor.inFullscreen) {
+      if (!this._inFullscreen()) {
         this._beginAnimation();
       }
       this.autohider._debounceCheckHide();
       return Clutter.EVENT_PROPAGATE;
     }
     _onEnterEvent(evt) {
-      if (!this._monitor.inFullscreen) {
+      if (!this._inFullscreen()) {
         this._beginAnimation();
       }
       return Clutter.EVENT_PROPAGATE;
