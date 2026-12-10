@@ -227,7 +227,7 @@ export let Animator = class {
     let vertical = dock.isVertical();
     let isWithin = dock._isWithinDash([px, py]);
 
-    if (m.inFullscreen) {
+    if (dock._inFullscreen()) {
       isWithin = false;
     }
 
@@ -355,7 +355,7 @@ export let Animator = class {
     const isWithinSecondary = (secondaryDist <= maxSecReach);
 
     isWithin = isWithinPrimary && isWithinSecondary;
-    if (m.inFullscreen) {
+    if (dock._inFullscreen()) {
         isWithin = false;
     }
     animated = isWithin;
